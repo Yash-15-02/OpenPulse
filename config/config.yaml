@@ -1,0 +1,68 @@
+# ==============================================================================
+# OpenSource Pulse AI — Project Configuration
+# ==============================================================================
+# All file paths, settings, and defaults are stored here.
+# No hardcoded values anywhere else in the project.
+# To change a path or setting, update it here — it applies everywhere.
+# ==============================================================================
+
+# --- File Paths ---------------------------------------------------------------
+paths:
+  # Raw input data (never modified by the pipeline)
+  raw_data: "Data/Raw/repository_data.csv"
+
+  # Cleaned dataset saved after running run_pipeline.py
+  processed_data: "Data/Processed/cleaned_repository_data.csv"
+
+  # SQLite database built by run_pipeline.py
+  database: "Data/Processed/openpulse.db"
+
+# --- Logging ------------------------------------------------------------------
+logging:
+  # Log level for the MODULE FILE handlers: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  # File handlers always capture everything at DEBUG level for full traceability.
+  level: "DEBUG"
+
+  # Log level for the CONSOLE handler.
+  # Set to "INFO" to reduce noise during normal runs.
+  # Set to "DEBUG" for verbose output during development.
+  console_level: "INFO"
+
+  # Each module writes to its own log file for easier debugging.
+  files:
+    data:      "logs/data.log"
+    database:  "logs/database.log"
+    dashboard: "logs/dashboard.log"
+    errors:    "logs/errors.log"
+
+# --- Data Processing ----------------------------------------------------------
+data:
+  # Number of rows to load for Dataset Overview preview (keeps UI fast).
+  sample_size: 10000
+
+  # Number of rows inserted into SQLite per batch (memory-safe for 2.9M rows).
+  chunk_size: 50000
+
+# --- Database -----------------------------------------------------------------
+database:
+  # If true: run_pipeline.py will drop and rebuild the table if data already
+  # exists. If false (default): the pipeline will warn and exit safely to
+  # prevent accidental data duplication.
+  rebuild_if_exists: false
+
+  # Maximum number of rows returned by search_repository().
+  search_limit: 100
+
+  # Maximum number of rows returned by filter_repositories().
+  filter_limit: 200
+
+# --- Chart Settings -----------------------------------------------------------
+charts:
+  # How many top languages to show in bar charts.
+  top_n_languages: 20
+
+  # How many top repositories to show in rankings.
+  top_n_repos: 10
+
+  # Default figure size for Matplotlib/Seaborn charts [width, height].
+  figure_size: [12, 6]

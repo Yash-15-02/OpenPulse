@@ -1,0 +1,16 @@
+# ==============================================================================
+# OpenSource Pulse AI — Python Dependencies (Phase 0)
+# ==============================================================================
+# Install all dependencies:
+#   pip install -r requirements.txt
+#
+# Versions are pinned to ensure reproducibility.
+# Future phases will extend this file with their own dependencies.
+# ==============================================================================
+
+pandas==3.0.3          # Data loading, cleaning, transformation, and analysis
+numpy==2.5.1           # Numerical operations (used by Pandas and Matplotlib)
+matplotlib==3.11.0     # Chart and figure creation
+seaborn==0.13.2        # Statistical visualisations built on top of Matplotlib
+streamlit==1.58.0      # Interactive web dashboard
+pyyaml==6.0.3          # Reading config/config.yaml
