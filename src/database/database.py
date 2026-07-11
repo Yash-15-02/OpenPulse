@@ -810,84 +810,84 @@ def get_creation_year_trend(conn: sqlite3.Connection) -> pd.DataFrame:
         raise DatabaseError(error_message) from e
 
 
-# def get_avg_stars_per_language(conn: sqlite3.Connection, n: int = 20) -> pd.DataFrame:
-#     """
-#     Returns the average star count per primary language (top N languages).
+def get_avg_stars_per_language(conn: sqlite3.Connection, n: int = 20) -> pd.DataFrame:
+    """
+    Returns the average star count per primary language (top N languages).
 
-#     Only languages with more than 100 repositories are included to avoid
-#     skewed averages from rare languages with just one or two very popular repos.
+    Only languages with more than 100 repositories are included to avoid
+    skewed averages from rare languages with just one or two very popular repos.
 
-#     Args:
-#         conn (sqlite3.Connection): An open database connection.
-#         n (int): How many languages to return. Default is 20.
+    Args:
+        conn (sqlite3.Connection): An open database connection.
+        n (int): How many languages to return. Default is 20.
 
-#     Returns:
-#         pd.DataFrame: Columns: primary_language, avg_stars. Sorted by avg_stars desc.
+    Returns:
+        pd.DataFrame: Columns: primary_language, avg_stars. Sorted by avg_stars desc.
 
-#     Example:
-#         avg_stars = get_avg_stars_per_language(conn, n=20)
-#     """
-#     logger.info(f"Fetching average stars per language (top {n})...")
+    Example:
+        avg_stars = get_avg_stars_per_language(conn, n=20)
+    """
+    logger.info(f"Fetching average stars per language (top {n})...")
 
-#     sql = """
-#         SELECT primary_language,
-#                ROUND(AVG(stars_count), 2) AS avg_stars
-#         FROM repositories
-#         WHERE primary_language != 'Unknown'
-#           AND primary_language IS NOT NULL
-#         GROUP BY primary_language
-#         HAVING COUNT(*) > 100
-#         ORDER BY avg_stars DESC
-#         LIMIT ?;
-#     """
+    sql = """
+        SELECT primary_language,
+               ROUND(AVG(stars_count), 2) AS avg_stars
+        FROM repositories
+        WHERE primary_language != 'Unknown'
+          AND primary_language IS NOT NULL
+        GROUP BY primary_language
+        HAVING COUNT(*) > 100
+        ORDER BY avg_stars DESC
+        LIMIT ?;
+    """
 
-#     try:
-#         df = pd.read_sql_query(sql, conn, params=(n,))
-#         logger.info(f"Average stars per language fetched: {len(df)} language(s).")
-#         return df
+    try:
+        df = pd.read_sql_query(sql, conn, params=(n,))
+        logger.info(f"Average stars per language fetched: {len(df)} language(s).")
+        return df
 
-#     except Exception as e:
-#         error_message = f"get_avg_stars_per_language() failed: {e}"
-#         logger.error(error_message, exc_info=True)
-#         raise DatabaseError(error_message) from e
+    except Exception as e:
+        error_message = f"get_avg_stars_per_language() failed: {e}"
+        logger.error(error_message, exc_info=True)
+        raise DatabaseError(error_message) from e
 
 
-# def get_avg_forks_per_language(conn: sqlite3.Connection, n: int = 20) -> pd.DataFrame:
-#     """
-#     Returns the average fork count per primary language (top N languages).
+def get_avg_forks_per_language(conn: sqlite3.Connection, n: int = 20) -> pd.DataFrame:
+    """
+    Returns the average fork count per primary language (top N languages).
 
-#     Only languages with more than 100 repositories are included.
+    Only languages with more than 100 repositories are included.
 
-#     Args:
-#         conn (sqlite3.Connection): An open database connection.
-#         n (int): How many languages to return. Default is 20.
+    Args:
+        conn (sqlite3.Connection): An open database connection.
+        n (int): How many languages to return. Default is 20.
 
-#     Returns:
-#         pd.DataFrame: Columns: primary_language, avg_forks. Sorted by avg_forks desc.
+    Returns:
+        pd.DataFrame: Columns: primary_language, avg_forks. Sorted by avg_forks desc.
 
-#     Example:
-#         avg_forks = get_avg_forks_per_language(conn, n=20)
-#     """
-#     logger.info(f"Fetching average forks per language (top {n})...")
+    Example:
+        avg_forks = get_avg_forks_per_language(conn, n=20)
+    """
+    logger.info(f"Fetching average forks per language (top {n})...")
 
-#     sql = """
-#         SELECT primary_language,
-#                ROUND(AVG(forks_count), 2) AS avg_forks
-#         FROM repositories
-#         WHERE primary_language != 'Unknown'
-#           AND primary_language IS NOT NULL
-#         GROUP BY primary_language
-#         HAVING COUNT(*) > 100
-#         ORDER BY avg_forks DESC
-#         LIMIT ?;
-#     """
+    sql = """
+        SELECT primary_language,
+               ROUND(AVG(forks_count), 2) AS avg_forks
+        FROM repositories
+        WHERE primary_language != 'Unknown'
+          AND primary_language IS NOT NULL
+        GROUP BY primary_language
+        HAVING COUNT(*) > 100
+        ORDER BY avg_forks DESC
+        LIMIT ?;
+    """
 
-#     try:
-#         df = pd.read_sql_query(sql, conn, params=(n,))
-#         logger.info(f"Average forks per language fetched: {len(df)} language(s).")
-#         return df
+    try:
+        df = pd.read_sql_query(sql, conn, params=(n,))
+        logger.info(f"Average forks per language fetched: {len(df)} language(s).")
+        return df
 
-#     except Exception as e:
-#         error_message = f"get_avg_forks_per_language() failed: {e}"
-#         logger.error(error_message, exc_info=True)
-#         raise DatabaseError(error_message) from e
+    except Exception as e:
+        error_message = f"get_avg_forks_per_language() failed: {e}"
+        logger.error(error_message, exc_info=True)
+        raise DatabaseError(error_message) from e
