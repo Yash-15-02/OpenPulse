@@ -20,7 +20,7 @@ This platform makes repository evaluation **data-driven, transparent, and explai
 
 ---
 
-## ⚡ Quick Start
+## Quick Start
 
 ```bash
 # 1. Clone the repository
@@ -225,12 +225,7 @@ The pipeline:
 
 | Phase | Focus | Status |
 |-------|-------|--------|
-| **Phase 0** | Foundation: Data Pipeline + SQLite + Streamlit | ✅ Complete |
-| Phase 1 | Feature Engineering + MySQL Migration | ⏳ Planned |
-| Phase 2 | Machine Learning (LightGBM / XGBoost) | ⏳ Planned |
-| Phase 3 | SHAP Explainability + FastAPI REST Service | ⏳ Planned |
-| Phase 4 | MLflow Experiment Tracking + Docker + AWS | ⏳ Planned |
-| Phase 5 | Survival Analysis + NLP + Research | ⏳ Planned |
+| **Phase 0** | Foundation: Data Pipeline + SQLite + Streamlit | Completed |
 
 ---
 
@@ -241,9 +236,7 @@ Contributions, suggestions, and feedback are welcome via GitHub Issues.
 
 ---
 
-## 📄 License
 
-This project is licensed under the MIT License.
 
 ---
 
